@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRIFTWORD — the word game that moves</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+<main id="app" aria-label="DRIFTWORD word game">
+  <header class="topbar">
+    <div class="brand">
+      <h1>DRIFT<span>WORD</span></h1>
+      <p class="tagline">Guess the word. Then it drifts.</p>
+    </div>
+    <div class="hud" role="group" aria-label="Score and progress">
+      <div class="hud-item"><span class="hud-label">Level</span><strong id="hud-level">1 / 3</strong></div>
+      <div class="hud-item"><span class="hud-label">Score</span><strong id="hud-score">0</strong></div>
+      <div class="hud-item drift"><span class="hud-label">Drift</span><strong id="hud-drift">&#8635; 0</strong></div>
+    </div>
+    <button id="help-btn" class="help-btn" type="button">? How to play</button>
+  </header>
+
+  <p id="message" class="message" role="status" aria-live="polite">Type a word, press Enter.</p>
+
+  <section id="board" class="board" aria-label="Guess board"></section>
+
+  <section id="keyboard" class="keyboard" aria-label="On-screen keyboard"></section>
+
+  <footer class="controls-hint">
+    <span><kbd>A</kbd>–<kbd>Z</kbd> type</span>
+    <span><kbd>Enter</kbd> guess</span>
+    <span><kbd>Backspace</kbd> delete</span>
+    <span>or click the keys</span>
+  </footer>
+</main>
+
+<div id="howto" class="overlay" role="dialog" aria-modal="true" aria-labelledby="howto-title">
+  <div class="panel">
+    <h2 id="howto-title">How to play DRIFTWORD</h2>
+    <p class="twist"><strong>The twist:</strong> after every guess, the secret word <strong>drifts</strong> — its last letter jumps to the front. A word that was <code>APPLE</code> becomes <code>EAPPL</code>, then <code>LEAPP</code>. You are chasing a moving target, so plan one drift ahead.</p>
+    <ul class="rules">
+      <li>Guess the secret word in <strong>6 tries</strong>. Level 1 uses 4 letters, Level 2 uses 5, Level 3 uses 6.</li>
+      <li><span class="chip green">A</span> right letter, right spot &nbsp; <span class="chip yellow">B</span> letter is in the word, wrong spot &nbsp; <span class="chip grey">C</span> letter is not in the word.</li>
+      <li>Colors are judged against the word <em>before</em> it drifts. Watch the <strong>Drift counter</strong> at the top.</li>
+      <li>Score: <strong>+5</strong> for every green tile, plus a win bonus of <strong>100 &times; level</strong>, minus 10 for each extra guess. Finish all 3 levels for your final grade.</li>
+    </ul>
+    <p class="controls"><strong>Controls:</strong> type with your keyboard (<kbd>A</kbd>–<kbd>Z</kbd>), <kbd>Enter</kbd> to guess, <kbd>Backspace</kbd> to delete — or click the on-screen keys with your mouse.</p>
+    <button id="play-btn" class="primary-btn" type="button">Play Level 1</button>
+  </div>
+</div>
+
+<div id="roundend" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="roundend-title">
+  <div class="panel">
+    <h2 id="roundend-title">Level complete</h2>
+    <p id="roundend-text"></p>
+    <p id="roundend-score" class="big-score"></p>
+    <div class="panel-actions">
+      <button id="next-btn" class="primary-btn" type="button">Next level</button>
+      <button id="restart-btn" class="ghost-btn" type="button">Restart run</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
